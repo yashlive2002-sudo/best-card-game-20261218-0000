@@ -168,7 +168,7 @@ function drawLastClash(ctx, m, pal, anim) {
   const col = c.outcome > 0 ? '#9dff8a' : c.outcome < 0 ? '#ff9a80' : '#f3e7c8';
   text(ctx, parts[0], 440, 314, parts[0].length > 26 ? 18 : 22, col, 'left', 900);
   if (parts[1]) text(ctx, parts[1], 440, 344, 26, pal.accent, 'left', 900);
-  if (c.outcome !== 0) text(ctx, `relations shift: ${KINDS[c.kind].name} now beats ranks ${rankList(c.toRank)}`, 440, 374, 13, '#f3e7c8', 'left', 700);
+  if (c.outcome !== 0) text(ctx, `relations shift: ${KINDS[c.kind].name} now beats ranks ${rankList(c.toRank)}`, 440, 374, 14, '#f3e7c8', 'left', 700);
 }
 
 function rankList(r) {
@@ -284,15 +284,16 @@ function drawHand(ctx, m, hover, anim) {
     const p = anim.pos(c, { x: slot.x, y: slot.y - (hover === c ? 16 : 0) });
     drawCard(ctx, c, p.x, p.y, HAND.w, HAND.h, { ring: m.ring, glow: c === plan ? '#f2c14e' : hover === c ? '#ffffff' : null, lift: hover === c ? 20 : 10 });
     const h = cardHints(m, c);
-    const bx = p.x;
+    const bx = p.x - 6;
+    const bw = HAND.w + 12;
     const by = p.y + HAND.h + 2;
-    roundRect(ctx, bx, by, HAND.w, 46, 6);
-    ctx.fillStyle = 'rgba(12,8,4,0.82)';
+    roundRect(ctx, bx, by, bw, 46, 6);
+    ctx.fillStyle = 'rgba(12,8,4,0.9)';
     ctx.fill();
-    text(ctx, `BEATS ${h.beats} · LOSES TO ${h.loses}`, bx + HAND.w / 2, by + 9, 11, '#fff6de', 'center', 800);
-    const vs = h.vsLikely == null ? 'vs LIKELY: ?' : h.vsLikely > 0 ? 'vs LIKELY: WINS' : h.vsLikely < 0 ? 'vs LIKELY: LOSES' : 'vs LIKELY: DRAW';
-    text(ctx, vs, bx + HAND.w / 2, by + 23, 11, h.vsLikely > 0 ? '#9dff8a' : h.vsLikely < 0 ? '#ff9a80' : '#f3e7c8', 'center', 900);
-    text(ctx, `IF IT WINS: → R${h.newRank + 1} · +${h.pts}`, bx + HAND.w / 2, by + 37, 11, '#f2c14e', 'center', 800);
+    text(ctx, `BEATS ${h.beats} · LOSES ${h.loses}`, bx + bw / 2, by + 9, 12, '#fff6de', 'center', 900);
+    const vs = h.vsLikely == null ? '? vs LIKELY' : h.vsLikely > 0 ? 'WINS vs LIKELY' : h.vsLikely < 0 ? 'LOSES vs LIKELY' : 'DRAW vs LIKELY';
+    text(ctx, vs, bx + bw / 2, by + 23, 13, h.vsLikely > 0 ? '#9dff8a' : h.vsLikely < 0 ? '#ff9a80' : '#f3e7c8', 'center', 900);
+    text(ctx, `WIN → R${h.newRank + 1} · +${h.pts}`, bx + bw / 2, by + 37, 12, '#f2c14e', 'center', 900);
     if (c === plan) {
       roundRect(ctx, p.x + HAND.w / 2 - 26, p.y - 13, 52, 18, 5);
       ctx.fillStyle = '#f2c14e';
